@@ -5,10 +5,10 @@ use App\Application\Orders\NormalizeOrderAddress;
 use App\Models\IntegrationLog;
 use App\Models\Order;
 use Illuminate\Support\Facades\Http;
-use Tests\TestCase;
+
 use Tests\Support\RefreshDatabaseAsOwner;
 
-uses(TestCase::class, RefreshDatabaseAsOwner::class);
+uses(RefreshDatabaseAsOwner::class);
 
 it('rejects additional properties in the AI response', function () {
 

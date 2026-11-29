@@ -9,4 +9,4 @@ use Tests\TestCase;
 */
 pest()->extend(TestCase::class)
     ->beforeEach(fn () => Http::preventStrayRequests())
-    ->in('Feature');
+    ->in('Feature', 'Auditoria');

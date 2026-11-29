@@ -6,8 +6,8 @@ use App\Application\Orders\StoreOrder;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Http;
 use Tests\Support\RefreshDatabaseAsOwner;
-use Tests\TestCase;
-uses(TestCase::class, RefreshDatabaseAsOwner::class);
+
+uses(RefreshDatabaseAsOwner::class);
 
 it('sends only the shipping address to the AI provider', function () {
 
