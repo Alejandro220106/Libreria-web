@@ -60,7 +60,7 @@ The architecture and conventions are described in [docs/arquitectura.md](docs/ar
 
 ## Demo video
 
-_Link pending._
+https://drive.google.com/file/d/1l9lTn0WqneFuHOkznMZeAB2JxjG0To7S/view?usp=sharing
 
 ## AI usage statement
 
@@ -68,5 +68,3 @@ The team uses an AI coding assistant (Claude Code) for planning the backlog, dra
 
 **Applied research 1.** The assistant was used to research the providers' documentation and to draft the documents in `docs/investigacion-1/`. The evidence is the team's own work: the Postman requests, the Newman measurements in `tiempos.md` and the screenshots were run and captured by team members. Every fact taken from the assistant was checked against the provider's official documentation before it went into `comparativa.md`.
 
-LINK DE VIDEO AVANCE 2
-https://drive.google.com/file/d/1l9lTn0WqneFuHOkznMZeAB2JxjG0To7S/view?usp=sharing
