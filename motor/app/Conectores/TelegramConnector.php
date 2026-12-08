@@ -2,6 +2,7 @@
 
 namespace App\Conectores;
 
+use Src\Shared\Infrastructure\Http\Clients\RetryDelay;
 use Src\IntegrationLog\Application\Contracts\IntegrationLogger;
 use Src\IntegrationLog\Domain\Enums\LogDirection;
 use Src\IntegrationLog\Domain\Enums\LogStatus;
@@ -36,14 +37,14 @@ class TelegramConnector implements ConnectorInterface
                     function (int $attempt, Throwable $e) use (&$attempts): int {
                         $attempts = $attempt + 1;
 
-                        // On a 429 Telegram says how long to wait; otherwise use the growing backoff.
+                        // On a 429 Telegram says how long to wait in the body; it may also send Retry-After.
                         $retryAfter = $e instanceof RequestException
                             ? (int) $e->response->json('parameters.retry_after', 0)
                             : 0;
 
                         return $retryAfter > 0
-                            ? $retryAfter * 1000
-                            : $attempt * (int) config('connector.backoff_ms');
+                            ? min($retryAfter, (int) config('api.outbound_max_retry_after_seconds')) * 1000
+                            : RetryDelay::milliseconds($attempt, $e, (int) config('connector.backoff_ms'));
                     },
                     when: fn (Throwable $e): bool => $e instanceof ConnectionException
                         || ($e instanceof RequestException && ($e->response->serverError() || $e->response->status() === 429)),

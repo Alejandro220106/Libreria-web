@@ -6,7 +6,10 @@ use Tests\Support\RefreshDatabaseAsOwner;
 
 uses(RefreshDatabaseAsOwner::class);
 
-beforeEach(fn () => $this->seed(OrderSeeder::class));
+beforeEach(function () {
+    $this->seed(OrderSeeder::class);
+    actingAsRole();
+});
 
 it('returns one order in the exact contract shape', function () {
     $this->getJson('/api/v1/pedidos/1001')

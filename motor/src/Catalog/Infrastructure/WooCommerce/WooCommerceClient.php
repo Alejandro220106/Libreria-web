@@ -2,6 +2,7 @@
 
 namespace Src\Catalog\Infrastructure\WooCommerce;
 
+use Src\Shared\Infrastructure\Http\Clients\RetryDelay;
 use Src\IntegrationLog\Application\Contracts\IntegrationLogger;
 use Src\Catalog\Application\Contracts\StoreClient;
 use Src\IntegrationLog\Domain\Enums\LogDirection;
@@ -34,11 +35,11 @@ class WooCommerceClient implements StoreClient
                 ->timeout((int) config('store.timeout'))
                 ->retry(
                     (int) config('store.tries'),
-                    function (int $attempt) use (&$attempts): int {
+                    function (int $attempt, Throwable $e) use (&$attempts): int {
                         $attempts = $attempt + 1;
 
-                        // Increasing backoff: 1x, 2x, 3x the base delay.
-                        return $attempt * (int) config('store.backoff_ms');
+                        // Retry-After on a 429, otherwise increasing backoff: 1x, 2x, 3x the base delay.
+                        return RetryDelay::milliseconds($attempt, $e, (int) config('store.backoff_ms'));
                     },
                     when: fn (Throwable $e): bool => $this->shouldRetry($e),
                 )

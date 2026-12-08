@@ -11,6 +11,7 @@ return [
     'errors' => [
         'validation' => 'Los datos de la petición no son válidos.',
         'unauthenticated' => 'Se requiere un token válido.',
+        'invalid_credentials' => 'El correo o la contraseña no son correctos.',
         'forbidden' => 'No tiene permiso para esta acción.',
         'not_found' => 'El recurso solicitado no existe.',
         'too_many_requests' => 'Demasiadas peticiones. Intente de nuevo más tarde.',
