@@ -7,6 +7,7 @@ use Tests\Support\RefreshDatabaseAsOwner;
 uses(RefreshDatabaseAsOwner::class);
 
 beforeEach(function () {
+    actingAsRole();
     // The listing is served from the engine database: any call to the store fails the test.
     Http::fake();
     Http::preventStrayRequests();

@@ -5,7 +5,10 @@ use Tests\Support\RefreshDatabaseAsOwner;
 
 uses(RefreshDatabaseAsOwner::class);
 
-beforeEach(fn () => $this->seed(ProductSeeder::class));
+beforeEach(function () {
+    $this->seed(ProductSeeder::class);
+    actingAsRole();
+});
 
 it('lists products in the contract shape', function () {
     $this->getJson('/api/v1/productos')

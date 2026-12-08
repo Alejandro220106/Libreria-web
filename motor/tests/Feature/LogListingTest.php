@@ -5,7 +5,10 @@ use Tests\Support\RefreshDatabaseAsOwner;
 
 uses(RefreshDatabaseAsOwner::class);
 
-beforeEach(fn () => $this->seed(IntegrationLogSeeder::class));
+beforeEach(function () {
+    $this->seed(IntegrationLogSeeder::class);
+    actingAsRole();
+});
 
 it('lists the log in the contract shape, newest first', function () {
     $this->getJson('/api/v1/bitacora')
