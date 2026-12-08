@@ -1,6 +1,6 @@
 # Rendimiento del motor
 
-Medición base de los tiempos de respuesta de la API del motor con muchos registros. Corresponde al issue #81 y a los apartados 6.3.5 y 6.7 del enunciado. Es la contraparte del motor de la medición de la tienda con Lighthouse (`docs/calidad-inicial.md`, #24); el Proyecto Integrador repite ambas y compara (#66).
+Medición base de los tiempos de respuesta de la API del motor con muchos registros. Corresponde al issue #81 y a los apartados 6.3.5 y 6.7 del enunciado. Es la contraparte del motor de la medición de la tienda con Lighthouse (`docs/calidad-inicial.md`, #24); el Proyecto Integrador repite ambas y compara (#66) en [calidad-final.md](calidad-final.md).
 
 ## Meta del equipo
 
