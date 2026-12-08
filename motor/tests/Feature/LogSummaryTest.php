@@ -7,6 +7,7 @@ uses(RefreshDatabaseAsOwner::class);
 
 beforeEach(function () {
     $this->travelTo('2026-11-10 12:00:00');
+    actingAsRole();
 
     $log = fn (string $system, string $status, int $ms, string $at) => IntegrationLog::factory()->create([
         'system' => $system, 'status' => $status, 'duration_ms' => $ms, 'logged_at' => $at, 'error' => $status === 'success' ? null : 'boom',
@@ -53,6 +54,12 @@ it('accepts a custom date range', function () {
         ->assertOk()
         ->assertJsonPath('total', 6)
         ->assertJsonPath('fallos', 2);
+});
+
+it('requires a token', function () {
+    app('auth')->forgetGuards();
+
+    $this->getJson('/api/v1/bitacora/resumen')->assertUnauthorized();
 });
 
 it('rejects an invalid date with a 422', function () {
