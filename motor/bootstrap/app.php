@@ -13,6 +13,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // The hosting ends HTTPS at its proxy: trust its headers to get https links and the real client IP.
+        $middleware->trustProxies(at: '*');
+
         // An API guest gets the 401 JSON error; a panel visitor goes to its login page.
         $middleware->redirectGuestsTo(fn (Request $request) => $request->is('api/*') ? null : '/panel/login');
     })

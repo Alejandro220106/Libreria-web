@@ -1,0 +1,7 @@
+{
+    "description": "Legacy SOAP inventory service. This file only tells the hosting which PHP and extensions it needs.",
+    "require": {
+        "php": "^8.3",
+        "ext-soap": "*"
+    }
+}
