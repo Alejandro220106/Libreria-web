@@ -22,4 +22,11 @@ return [
         ],
     ],
 
+    // Requests per minute (brief 4.3). Above the limit the answer is 429 with Retry-After.
+    'rate_limits' => [
+        'api' => (int) env('API_RATE_LIMIT_PER_MINUTE', 60),       // per token
+        'tokens' => (int) env('API_TOKENS_RATE_LIMIT_PER_MINUTE', 5), // per IP
+        'webhooks' => (int) env('API_WEBHOOKS_RATE_LIMIT_PER_MINUTE', 120),
+    ],
+
 ];
