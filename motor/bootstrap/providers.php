@@ -6,6 +6,7 @@ use Src\Catalog\Infrastructure\CatalogServiceProvider;
 use Src\IntegrationLog\Infrastructure\IntegrationLogServiceProvider;
 use Src\Legacy\Infrastructure\LegacyServiceProvider;
 use Src\Orders\Infrastructure\OrdersServiceProvider;
+use Src\Reconciliation\Infrastructure\ReconciliationServiceProvider;
 
 return [
     AppServiceProvider::class,
@@ -14,4 +15,5 @@ return [
     CatalogServiceProvider::class,
     OrdersServiceProvider::class,
     LegacyServiceProvider::class,
+    ReconciliationServiceProvider::class,
 ];
