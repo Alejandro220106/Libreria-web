@@ -2,6 +2,7 @@
 
 namespace Src\Orders\Infrastructure\Ai;
 
+use Src\Shared\Infrastructure\Http\Clients\RetryDelay;
 use Src\Orders\Application\Contracts\AddressNormalizer;
 use Src\IntegrationLog\Application\Contracts\IntegrationLogger;
 use Src\Orders\Domain\Exceptions\InvalidAddressResponse;
@@ -35,6 +36,12 @@ class OllamaAddressNormalizer implements AddressNormalizer
         try {
             $response = Http::timeout((int) config('ai.timeout'))
                 ->acceptJson()
+                // A busy model may answer 429: wait its Retry-After and try once more.
+                ->retry(
+                    2,
+                    fn (int $attempt, Throwable $e): int => RetryDelay::milliseconds($attempt, $e, 1000),
+                    when: fn (Throwable $e): bool => $e instanceof RequestException && $e->response->status() === 429,
+                )
                 ->post(rtrim((string) config('ai.ollama_url'), '/').'/api/chat', [
                     'model' => config('ai.model'),
                     'stream' => false,

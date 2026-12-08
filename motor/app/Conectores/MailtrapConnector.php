@@ -2,6 +2,7 @@
 
 namespace App\Conectores;
 
+use Src\Shared\Infrastructure\Http\Clients\RetryDelay;
 use Src\IntegrationLog\Application\Contracts\IntegrationLogger;
 use Src\IntegrationLog\Domain\Enums\LogDirection;
 use Src\IntegrationLog\Domain\Enums\LogStatus;
@@ -30,10 +31,11 @@ class MailtrapConnector implements ConnectorInterface
                 ->timeout((int) config('connector.timeout'))
                 ->retry(
                     (int) config('connector.tries'),
-                    function (int $attempt) use (&$attempts): int {
+                    function (int $attempt, Throwable $e) use (&$attempts): int {
                         $attempts = $attempt + 1;
 
-                        return $attempt * (int) config('connector.backoff_ms');
+                        // Retry-After on a 429, otherwise the growing backoff.
+                        return RetryDelay::milliseconds($attempt, $e, (int) config('connector.backoff_ms'));
                     },
                     when: fn (Throwable $e): bool => $e instanceof ConnectionException
                         || ($e instanceof RequestException && ($e->response->serverError() || $e->response->status() === 429)),

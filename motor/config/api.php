@@ -29,4 +29,7 @@ return [
         'webhooks' => (int) env('API_WEBHOOKS_RATE_LIMIT_PER_MINUTE', 120),
     ],
 
+    // Longest wait the engine accepts from a Retry-After of the store, connector or AI model.
+    'outbound_max_retry_after_seconds' => (int) env('OUTBOUND_MAX_RETRY_AFTER_SECONDS', 60),
+
 ];
