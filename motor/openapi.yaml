@@ -197,6 +197,65 @@ paths:
           $ref: '#/components/responses/LimiteExcedido'
         '500':
           $ref: '#/components/responses/ErrorInterno'
+  /bitacora/resumen:
+    get:
+      tags: [Bitácora]
+      operationId: resumirBitacora
+      summary: Resumen de la bitácora para el dashboard de observabilidad
+      description: Volumen, fallos y duración promedio por sistema, más los últimos 10 errores. Sin fechas, cubre las últimas 24 horas.
+      parameters:
+        - name: desde
+          in: query
+          required: false
+          description: Fecha y hora mínima, ISO 8601.
+          schema:
+            type: string
+            format: date-time
+        - name: hasta
+          in: query
+          required: false
+          description: Fecha y hora máxima, ISO 8601.
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Resumen del periodo.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [periodo, total, fallos, tasa_fallo, sistemas, errores_recientes]
+                properties:
+                  periodo:
+                    type: object
+                    properties:
+                      desde: { type: string, format: date-time }
+                      hasta: { type: string, format: date-time }
+                  total: { type: integer }
+                  fallos: { type: integer }
+                  tasa_fallo: { type: number, minimum: 0, maximum: 1 }
+                  sistemas:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        sistema: { $ref: '#/components/schemas/Sistema' }
+                        total: { type: integer }
+                        por_estado:
+                          type: object
+                          additionalProperties: { type: integer }
+                        tasa_fallo: { type: number, minimum: 0, maximum: 1 }
+                        duracion_promedio_ms: { type: integer }
+                  errores_recientes:
+                    type: array
+                    maxItems: 10
+                    items:
+                      $ref: '#/components/schemas/EntradaBitacora'
+        '422':
+          $ref: '#/components/responses/ErrorValidacion'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
   /webhooks/woocommerce:
     post:
       tags: [Webhooks]

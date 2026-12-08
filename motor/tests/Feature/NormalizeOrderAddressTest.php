@@ -124,7 +124,7 @@ it('leaves the address pending review when the text carries instructions for the
 
     expect($order->fresh()->address_status)->toBe('pending_review')
         ->and($order->fresh()->address_normalized)->toBeNull()
-        ->and($rejection->error)->toBe('Address contains instructions for the model')
+        ->and($rejection->error)->toBe('Address text contains instructions for the model')
         ->and(json_encode($rejection->toArray()))->not->toContain('Mercedes');
 });
 
@@ -136,7 +136,7 @@ it('leaves the address pending review when the province contradicts the text', f
     app(NormalizeOrderAddress::class)->handle($order->id);
 
     expect($order->fresh()->address_status)->toBe('pending_review')
-        ->and(IntegrationLog::where('error', 'Province does not match the address')->count())->toBe(1);
+        ->and(IntegrationLog::where('error', 'Returned province is not in the address text')->count())->toBe(1);
 });
 
 it('saves an address whose text names the same province the model returns', function () {

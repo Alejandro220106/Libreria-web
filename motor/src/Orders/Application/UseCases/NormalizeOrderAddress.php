@@ -8,17 +8,15 @@ use Src\IntegrationLog\Domain\Enums\LogStatus;
 use Src\IntegrationLog\Domain\Enums\LogSystem;
 use Src\Orders\Application\Contracts\AddressNormalizer;
 use Src\Orders\Domain\Contracts\OrderRepository;
-use Src\Orders\Domain\Entities\Order;
-use Src\Orders\Domain\Services\AddressTrustCheck;
+use Src\Orders\Domain\Services\AddressTamperingCheck;
 use Throwable;
 
 /**
- * Normalizes an order's shipping address with the AI model (#49, #50, #173).
+ * Normalizes an order's shipping address with the AI model (#49, #50).
  *
- * Only a valid, confident and trustworthy reply is saved. An invalid reply, low confidence,
- * a reply the address text contradicts or a provider failure leaves the address pending
- * review, so no order ships to a wrong address, and nothing is thrown so the engine keeps
- * processing other orders.
+ * Only a valid reply with enough confidence is saved. An invalid reply, low confidence
+ * or a provider failure leaves the address pending review, so no order ships to a
+ * wrong address, and nothing is thrown so the engine keeps processing other orders.
  */
 class NormalizeOrderAddress
 {
@@ -26,7 +24,7 @@ class NormalizeOrderAddress
         private readonly OrderRepository $orders,
         private readonly AddressNormalizer $normalizer,
         private readonly IntegrationLogger $logger,
-        private readonly AddressTrustCheck $trustCheck,
+        private readonly AddressTamperingCheck $tamperingCheck,
     ) {}
 
     public function handle(int $orderId): void
@@ -48,36 +46,35 @@ class NormalizeOrderAddress
         }
 
         if ($address['confianza'] < (float) config('ai.min_confidence')) {
-            $this->sendToReview($order, 'Low confidence');
+            $this->logger->record(
+                direction: LogDirection::Outgoing,
+                system: LogSystem::Ai,
+                operation: 'normalize_address',
+                status: LogStatus::Failure,
+                correlationId: (string) $order->wooId,
+                error: 'Low confidence',
+            );
+            $this->orders->markAddressPendingReview($order->id);
 
             return;
         }
 
-        // A high confidence proves nothing if the text told the model what to answer (H1, #173).
-        $reason = $this->trustCheck->reasonToReject($order->addressText, $address['provincia']);
-        if ($reason !== null) {
-            $this->sendToReview($order, $reason);
+        // Confidence is not enough: the customer's text may have steered the model (#173).
+        $tampering = $this->tamperingCheck->reason($order->addressText, $address);
+        if ($tampering !== null) {
+            $this->logger->record(
+                direction: LogDirection::Outgoing,
+                system: LogSystem::Ai,
+                operation: 'normalize_address',
+                status: LogStatus::Failure,
+                correlationId: (string) $order->wooId,
+                error: $tampering,
+            );
+            $this->orders->markAddressPendingReview($order->id);
 
             return;
         }
 
         $this->orders->markAddressNormalized($order->id, $address);
-    }
-
-    /**
-     * Logs why the reply was not saved and leaves the address for a person to check.
-     * The reason is a fixed sentence: the address itself never reaches the log.
-     */
-    private function sendToReview(Order $order, string $reason): void
-    {
-        $this->logger->record(
-            direction: LogDirection::Outgoing,
-            system: LogSystem::Ai,
-            operation: 'normalize_address',
-            status: LogStatus::Failure,
-            correlationId: (string) $order->wooId,
-            error: $reason,
-        );
-        $this->orders->markAddressPendingReview($order->id);
     }
 }

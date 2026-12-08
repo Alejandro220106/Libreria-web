@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use Src\Shared\Infrastructure\Database\PostgresDatabaseCreator;
 
 /**
  * Settings for the whole engine. Each module connects its own ports in its
@@ -34,6 +35,8 @@ class AppServiceProvider extends ServiceProvider
      * documented startup step) switches to the schema owner by itself. Passing
      * --database still wins. Only the console migrate commands change; requests
      * always use the application role.
+     *
+     * On a fresh install the database does not exist yet, so it is created first (#165).
      */
     private function runMigrationsAsSchemaOwner(): void
     {
@@ -42,6 +45,11 @@ class AppServiceProvider extends ServiceProvider
                 && ! $event->input->hasParameterOption('--database')
                 && config('database.default') === 'pgsql') {
                 config(['database.default' => 'pgsql_admin']);
+
+                $owner = config('database.connections.pgsql_admin');
+                if ($this->app->make(PostgresDatabaseCreator::class)->createIfMissing($owner)) {
+                    $event->output->writeln("<info>Created the database '{$owner['database']}'.</info>");
+                }
             }
         });
     }
