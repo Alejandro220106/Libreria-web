@@ -14,5 +14,6 @@ Route::prefix('v1')->group(function () {
         require base_path('src/Catalog/Infrastructure/Http/routes.php');
         require base_path('src/Orders/Infrastructure/Http/routes.php');
         require base_path('src/IntegrationLog/Infrastructure/Http/routes.php');
+        require base_path('src/Reconciliation/Infrastructure/Http/routes.php');
     });
 });
