@@ -26,7 +26,7 @@ Es el modo por defecto de `.env.example`, para que el motor arranque con los cin
 
 1. Tener PostgreSQL 18 instalado y las extensiones `pdo_pgsql` y `pgsql` habilitadas en el `php.ini`.
 2. En `motor/.env`, poner la contraseña del usuario local `postgres` en `DB_PASSWORD` y dejar `DB_ADMIN_USERNAME` vacío.
-3. `php artisan migrate --seed` ofrece crear la base `libreria_motor` si no existe. `php artisan test` crea `libreria_motor_testing` por su cuenta.
+3. `php artisan migrate --seed` crea la base `libreria_motor` si no existe, sin importar el idioma del servidor PostgreSQL (#165). `php artisan test` crea `libreria_motor_testing` por su cuenta.
 
 En este modo la aplicación y el dueño del esquema son el mismo usuario, así que las cuatro pruebas de `DatabaseRolesTest.php` se saltan. Es un modo para desarrollo y evaluación; el de dos roles de abajo es el recomendado para un servidor.
 
