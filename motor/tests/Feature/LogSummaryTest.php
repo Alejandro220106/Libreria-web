@@ -68,6 +68,6 @@ it('rejects an invalid date with a 422', function () {
         ->assertJsonPath('error.detalles.0.campo', 'desde');
 });
 
-it('serves the dashboard page', function () {
-    $this->get('/dashboard')->assertOk()->assertSee('/api/v1/bitacora/resumen');
+it('sends the old dashboard address to the panel', function () {
+    $this->get('/dashboard')->assertRedirect('/panel');
 });

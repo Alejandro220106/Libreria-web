@@ -13,8 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // The engine has no login page: an API guest gets the 401 JSON error, never a redirect.
-        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('api/*') ? null : '/');
+        // An API guest gets the 401 JSON error; a panel visitor goes to its login page.
+        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('api/*') ? null : '/panel/login');
     })
        ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (Throwable $e, Request $request) {
