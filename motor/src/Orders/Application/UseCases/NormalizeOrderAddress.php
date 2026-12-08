@@ -8,6 +8,7 @@ use Src\IntegrationLog\Domain\Enums\LogStatus;
 use Src\IntegrationLog\Domain\Enums\LogSystem;
 use Src\Orders\Application\Contracts\AddressNormalizer;
 use Src\Orders\Domain\Contracts\OrderRepository;
+use Src\Orders\Domain\Services\AddressTamperingCheck;
 use Throwable;
 
 /**
@@ -23,6 +24,7 @@ class NormalizeOrderAddress
         private readonly OrderRepository $orders,
         private readonly AddressNormalizer $normalizer,
         private readonly IntegrationLogger $logger,
+        private readonly AddressTamperingCheck $tamperingCheck,
     ) {}
 
     public function handle(int $orderId): void
@@ -51,6 +53,22 @@ class NormalizeOrderAddress
                 status: LogStatus::Failure,
                 correlationId: (string) $order->wooId,
                 error: 'Low confidence',
+            );
+            $this->orders->markAddressPendingReview($order->id);
+
+            return;
+        }
+
+        // Confidence is not enough: the customer's text may have steered the model (#173).
+        $tampering = $this->tamperingCheck->reason($order->addressText, $address);
+        if ($tampering !== null) {
+            $this->logger->record(
+                direction: LogDirection::Outgoing,
+                system: LogSystem::Ai,
+                operation: 'normalize_address',
+                status: LogStatus::Failure,
+                correlationId: (string) $order->wooId,
+                error: $tampering,
             );
             $this->orders->markAddressPendingReview($order->id);
 
