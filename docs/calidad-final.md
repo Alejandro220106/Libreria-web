@@ -90,3 +90,36 @@ Tiempos en milisegundos. La columna «Base» es la medición con PostgreSQL del 
 - **Motor:** cumple la meta con margen y no empeoró con los cambios del Proyecto Integrador.
 - **Tienda:** la accesibilidad mejoró a 100, la página de producto mantiene su rendimiento y resolvió dos de las tres mejoras. El inicio todavía tiene pendientes de caché, bloqueo de renderizado e imágenes, y su puntaje de rendimiento está afectado por el servidor local.
 - **Para la próxima medición:** repetirla en la tienda desplegada, escribir la metadescripción y agregar `width` y `height` a las imágenes del producto.
+
+## Medición en el sistema desplegado (8 de diciembre de 2026)
+
+### Lighthouse (PageSpeed Insights)
+
+| Página | Modo | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
+| --- | --- | --- | --- | --- | --- |
+| Inicio | Móvil | 99 | 100 | 100 | 92 |
+| Producto | Móvil | 99 | 100 | 100 | 92 |
+| Producto | Escritorio | 99 | 100 | 100 | 92 |
+
+Producto en móvil: FCP 1,5 s, LCP 1,9 s, TBT 0 ms, CLS 0, Speed Index 2,8 s. Las cuatro categorías igualan o superan la medición base.
+
+### Carga
+
+45 peticiones por página y nivel de concurrencia, desde una computadora del equipo. Es una prueba corta y moderada: no busca el límite del servidor. Tiempos en milisegundos (descarga del documento, sin recursos).
+
+| Destino | 1 a la vez: promedio / p95 | 5 a la vez: promedio / p95 | 15 a la vez: promedio / p95 |
+| --- | --- | --- | --- |
+| Tienda, inicio | 837 / 954 | 837 / 992 | 1523 / 2864 |
+| Tienda, catálogo | 833 / 899 | 810 / 862 | 972 / 1034 |
+| Tienda, producto | 772 / 831 | 780 / 857 | 833 / 878 |
+| Motor, `/up` | 281 / 299 | 288 / 354 | 315 / 392 |
+| Motor, `/api/v1/productos` sin token (401) | 277 / 294 | 281 / 315 | 283 / 300 |
+| Heredado, WSDL | 287 / 314 | 284 / 350 | 330 / 403 |
+
+Las 810 peticiones recibieron la respuesta esperada, sin errores del servidor. Solo el inicio se degrada con 15 a la vez.
+
+La colección del docente pasó contra el motor desplegado: 12 peticiones, 64 aserciones, 0 fallos, promedio de 258 ms.
+
+### Vista móvil
+
+A 375 px de ancho, inicio, catálogo, categoría, producto, carrito, finalizar compra, mi cuenta y búsqueda muestran encabezado y pie, sin desplazamiento horizontal ni imágenes rotas.
