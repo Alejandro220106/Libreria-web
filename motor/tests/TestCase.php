@@ -3,7 +3,7 @@
 namespace Tests;
 
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
-use PDO;
+use Src\Shared\Infrastructure\Database\PostgresDatabaseCreator;
 
 abstract class TestCase extends BaseTestCase
 {
@@ -30,21 +30,8 @@ abstract class TestCase extends BaseTestCase
      */
     private function createTestDatabaseIfMissing(): void
     {
-        $config = config('database.connections.pgsql_admin');
-        $name = (string) $config['database'];
-
-        $server = new PDO(
-            "pgsql:host={$config['host']};port={$config['port']};dbname=postgres",
-            (string) $config['username'],
-            (string) $config['password'],
-            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION],
-        );
-
-        $exists = $server->prepare('select 1 from pg_database where datname = ?');
-        $exists->execute([$name]);
-
-        if ($exists->fetchColumn() === false) {
-            $server->exec('create database "'.str_replace('"', '""', $name).'"');
-        }
+        // Same rule as `php artisan migrate` uses on a fresh install (#165).
+        $this->app->make(PostgresDatabaseCreator::class)
+            ->createIfMissing(config('database.connections.pgsql_admin'));
     }
 }
