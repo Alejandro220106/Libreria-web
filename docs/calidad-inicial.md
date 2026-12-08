@@ -1,6 +1,6 @@
 # Calidad inicial de la tienda
 
-Medición base de la tienda con Lighthouse. Corresponde al issue #24 y al apartado 5.5.3 del enunciado. El Proyecto Integrador repite esta medición y compara los resultados (#66).
+Medición base de la tienda con Lighthouse. Corresponde al issue #24 y al apartado 5.5.3 del enunciado. El Proyecto Integrador repite esta medición y compara los resultados (#66): ver [calidad-final.md](calidad-final.md).
 
 ## Cómo se midió
 
