@@ -51,6 +51,10 @@ tags:
     description: Pedidos recibidos por webhook (contrato C5).
   - name: Bitácora
     description: Registro de cada intercambio con otros sistemas (contrato C6).
+  - name: Autenticación
+    description: Ruta adicional del equipo para obtener el token.
+  - name: Reconciliación
+    description: Rutas adicionales del equipo para conciliar el inventario heredado.
   - name: Webhooks
     description: Ruta adicional del equipo, fuera del contrato obligatorio. La llama WooCommerce, no los clientes de la API.
 paths:
@@ -325,6 +329,154 @@ paths:
           $ref: '#/components/responses/ErrorValidacion'
         '500':
           $ref: '#/components/responses/ErrorInterno'
+  /tokens:
+    post:
+      tags: [Autenticación]
+      operationId: crearToken
+      summary: Entrega un token a cambio de correo y contraseña
+      description: Ruta adicional del equipo. Límite de 5 peticiones por minuto por IP.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        '201':
+          description: Token creado, con tipo Bearer y el rol de la persona.
+        '401':
+          description: Credenciales incorrectas.
+        '422':
+          description: Faltan datos.
+        '429':
+          description: Se superó el límite de peticiones.
+  /reconciliaciones:
+    get:
+      tags: [Reconciliación]
+      operationId: listarPropuestas
+      summary: "Lista las propuestas (filtro estado: pendiente, aplicada o rechazada)"
+      security:
+        - tokenSanctum: []
+      responses:
+        '200':
+          description: Listado paginado.
+        '401':
+          description: Falta el token o no es válido.
+        '429':
+          description: Se superó el límite de peticiones.
+        '422':
+          description: Parámetro no válido.
+  /reconciliaciones/ejecutar:
+    post:
+      tags: [Reconciliación]
+      operationId: ejecutarReconciliacion
+      summary: Ejecuta la reconciliación (solo administrador)
+      security:
+        - tokenSanctum: []
+      responses:
+        '200':
+          description: Resumen de aplicadas, pendientes, descartadas y omitidas.
+        '401':
+          description: Falta el token o no es válido.
+        '429':
+          description: Se superó el límite de peticiones.
+        '403':
+          description: El rol no lo permite.
+  /reconciliaciones/{id}/aprobar:
+    post:
+      tags: [Reconciliación]
+      operationId: aprobarPropuesta
+      summary: Aprueba una propuesta pendiente y actualiza la tienda
+      security:
+        - tokenSanctum: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: La propuesta actualizada.
+        '401':
+          description: Falta el token o no es válido.
+        '429':
+          description: Se superó el límite de peticiones.
+        '403':
+          description: El rol no lo permite.
+        '404':
+          description: No existe la propuesta.
+        '409':
+          description: Su estado no permite la acción.
+        '502':
+          description: La tienda no respondió; no cambió nada.
+  /reconciliaciones/{id}/rechazar:
+    post:
+      tags: [Reconciliación]
+      operationId: rechazarPropuesta
+      summary: Rechaza una propuesta pendiente
+      security:
+        - tokenSanctum: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: La propuesta actualizada.
+        '401':
+          description: Falta el token o no es válido.
+        '429':
+          description: Se superó el límite de peticiones.
+        '403':
+          description: El rol no lo permite.
+        '404':
+          description: No existe la propuesta.
+        '409':
+          description: Su estado no permite la acción.
+        '502':
+          description: La tienda no respondió; no cambió nada.
+  /reconciliaciones/{id}/revertir:
+    post:
+      tags: [Reconciliación]
+      operationId: revertirPropuesta
+      summary: Revierte una propuesta aplicada
+      security:
+        - tokenSanctum: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: La propuesta actualizada.
+        '401':
+          description: Falta el token o no es válido.
+        '429':
+          description: Se superó el límite de peticiones.
+        '403':
+          description: El rol no lo permite.
+        '404':
+          description: No existe la propuesta.
+        '409':
+          description: Su estado no permite la acción.
+        '502':
+          description: La tienda no respondió; no cambió nada.
 components:
   securitySchemes:
     tokenSanctum:
