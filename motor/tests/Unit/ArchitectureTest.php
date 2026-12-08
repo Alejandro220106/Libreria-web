@@ -9,7 +9,7 @@ use App\Conectores\ConnectorResult;
 | Pest reads the source code without running it, so these tests need no database or network.
 */
 
-$modules = ['Catalog', 'Orders', 'IntegrationLog', 'Webhooks', 'Legacy'];
+$modules = ['Catalog', 'Orders', 'IntegrationLog', 'Webhooks', 'Legacy', 'Reconciliation'];
 
 // The center of the hexagon: each module's domain is plain PHP.
 foreach ($modules as $module) {
