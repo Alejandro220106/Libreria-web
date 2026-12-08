@@ -15,4 +15,11 @@ interface ProductRepository
      * @param  list<array{woo_id: int, sku: ?string, name: string, type: string, price: ?int, stock: ?int, categories: list<string>, author: ?string, source_updated_at: ?string, synced_at: \Carbon\CarbonInterface}>  $products
      */
     public function upsertMany(array $products): void;
+
+    /**
+     * Every product with only the fields the data reconciliation compares (#61), sorted by name.
+     *
+     * @return list<array{sku: ?string, name: string, stock: ?int}>
+     */
+    public function listForReconciliation(): array;
 }
