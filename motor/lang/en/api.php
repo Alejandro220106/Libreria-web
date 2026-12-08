@@ -11,6 +11,7 @@ return [
     'errors' => [
         'validation' => 'The request data is not valid.',
         'unauthenticated' => 'A valid token is required.',
+        'invalid_credentials' => 'The email or the password is not correct.',
         'forbidden' => 'You are not allowed to perform this action.',
         'not_found' => 'The requested resource does not exist.',
         'too_many_requests' => 'Too many requests. Please try again later.',
