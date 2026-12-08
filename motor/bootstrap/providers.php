@@ -3,6 +3,7 @@
 use App\Providers\AppServiceProvider;
 use Src\Catalog\Infrastructure\CatalogServiceProvider;
 use Src\IntegrationLog\Infrastructure\IntegrationLogServiceProvider;
+use Src\Legacy\Infrastructure\LegacyServiceProvider;
 use Src\Orders\Infrastructure\OrdersServiceProvider;
 
 return [
@@ -10,4 +11,5 @@ return [
     IntegrationLogServiceProvider::class,
     CatalogServiceProvider::class,
     OrdersServiceProvider::class,
+    LegacyServiceProvider::class,
 ];

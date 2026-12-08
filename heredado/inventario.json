@@ -1,0 +1,18 @@
+[
+  { "codigo": "LIB-00001-TB", "descripcion": "CIEN ANOS SOLEDAD T/BLDA", "categoria": "NOV", "existencias": 14, "bodega": "CENTRAL" },
+  { "codigo": "LIB-00003", "descripcion": "ORGULLO Y PREJUICIO", "categoria": "NOV", "existencias": 9, "bodega": "CENTRAL" },
+  { "codigo": "LIB-00005", "descripcion": "MAMITA YUNAI - FALLAS", "categoria": "AUT-CR", "existencias": 17, "bodega": "SUC-SC" },
+  { "codigo": "LIB-00008-TD", "descripcion": "PRINCIPITO T/DURA", "categoria": "INF", "existencias": 4, "bodega": "CENTRAL" },
+  { "codigo": "LIB-00010", "descripcion": "COCORI - J.GUTIERREZ", "categoria": "AUT-CR", "existencias": 30, "bodega": "SUC-SC" },
+  { "codigo": "LIB-00013", "descripcion": "BREVE HIST. DEL TIEMPO", "categoria": "CIE", "existencias": 6, "bodega": "CENTRAL" },
+  { "codigo": "LIB-00016", "descripcion": "METAMORFOSIS - KAFKA", "categoria": "NOV", "existencias": 21, "bodega": "CENTRAL" },
+  { "codigo": "LIB-00022", "descripcion": "EL ALEPH - BORGES", "categoria": "CTO", "existencias": 11, "bodega": "SUC-SC" },
+  { "codigo": "LIB-00030", "descripcion": "COSMOS - SAGAN", "categoria": "CIE", "existencias": 3, "bodega": "CENTRAL" },
+  { "codigo": "LIB-00033", "descripcion": "PROGRAMADOR PRAGMATICO", "categoria": "TEC", "existencias": 8, "bodega": "CENTRAL" },
+  { "codigo": "INV-0101", "descripcion": "MARCOS RAMIREZ - C.GAGINI", "categoria": "AUT-CR", "existencias": 19, "bodega": "SUC-SC" },
+  { "codigo": "INV-0102", "descripcion": "PEDRO PARAMO J.RULFO", "categoria": "NOV", "existencias": 13, "bodega": "CENTRAL" },
+  { "codigo": "INV-0103", "descripcion": "SAPIENS ANIMALES A DIOSES", "categoria": "HIS", "existencias": 7, "bodega": "CENTRAL" },
+  { "codigo": "INV-0104", "descripcion": "ARQ. LIMPIA R.MARTIN", "categoria": "TEC", "existencias": 4, "bodega": "SUC-SC" },
+  { "codigo": "INV-0201", "descripcion": "DICC. LENGUA ESP. ESCOLAR", "categoria": "REF", "existencias": 25, "bodega": "CENTRAL" },
+  { "codigo": "INV-0202", "descripcion": "SEPARADOR CUERO CAFE", "categoria": "PAP", "existencias": 60, "bodega": "SUC-SC" }
+]
