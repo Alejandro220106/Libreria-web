@@ -16,11 +16,10 @@ Vulnerabilities were looked up in the Patchstack database on 2026-11-16. "None" 
 | Wordfence Security | 9.1.1 | Active | Security: firewall, malware scan and login attempt limits | 2026-11-10 | None (14 past issues, all fixed) |
 | UpdraftPlus - Backup/Restore | 1.26.14 | Active | Backup of files and database (see `docs/respaldo.md`) | 2026-10-26 | None (18 past issues, all fixed) |
 | Elementor | 4.4.1 | Active | Page builder. Installed for page design, but no published page uses it yet (checked on the home, shop, cart, account and checkout pages) | 2026-11-16 | None (49 past issues, all fixed) |
-| Novamira | 1.12.15 | Active | Development tool: lets the team's AI assistant inspect the local site. Development only, never on a public host | Not in the wordpress.org directory | Not listed in Patchstack (no entry found) |
-| Stock Manager for WooCommerce | 3.12.0 | Inactive | Bulk stock and price editing | 2026-11-11 | None (4 past issues, all fixed) |
-| WPForms Lite | 2.0.4 | Inactive | Contact form | 2026-11-05 | None (28 past issues, all fixed) |
 
 Sources: `https://patchstack.com/database/wordpress/plugin/<slug>` and `https://wordpress.org/plugins/<slug>/` for each plugin.
+
+**Deployed store (2026-12-08):** the inactive plugins (Akismet, Hello Dolly, Novamira, Stock Manager for WooCommerce and WPForms Lite) were deleted. Active: WooCommerce, Libreria Author, Yoast SEO, Wordfence Security, UpdraftPlus, Elementor and All-in-One WP Migration (used to move the store from Local).
 
 ## Security checklist
 
@@ -36,7 +35,5 @@ Sources: `https://patchstack.com/database/wordpress/plugin/<slug>` and `https://
 
 ## Pending
 
-- Stock Manager for WooCommerce and WPForms Lite are inactive. Brief 5.4.3 does not allow unused inactive plugins, so they must be activated for a real use or deleted.
 - Wordfence shows "You must install a license to continue using Wordfence". The free license has to be registered with a team email so the firewall and login limits keep working.
 - Elementor is active but no page uses it. The team should either build a page with it or remove it.
-- Novamira must be removed before the store is deployed to a public host.
