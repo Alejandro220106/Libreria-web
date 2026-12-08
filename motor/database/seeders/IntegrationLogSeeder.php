@@ -8,6 +8,13 @@ use Illuminate\Support\Facades\DB;
 
 class IntegrationLogSeeder extends Seeder
 {
+    // Real entries take ids 1, 2, 3... from the sequence. The fixtures sit far
+    // above them, so seeding never overwrites a real entry and the sequence
+    // never hands out an id a fixture already uses.
+    public const ID_OFFSET = 900000;
+
+    public const TOTAL = 24;
+
     public function run(): void
     {
         // direction, system, operation, status, http_code, attempts, duration_ms, correlation_id, error
@@ -26,7 +33,7 @@ class IntegrationLogSeeder extends Seeder
 
         // Written as UTC and stored in the app's zone, so the instant never changes.
         $newest = CarbonImmutable::parse('2026-11-10 21:59:00', 'UTC')->setTimezone(config('app.timezone'));
-        $total = 24;
+        $total = self::TOTAL;
         $rows = [];
 
         // The newest entry gets the highest id, so ordering by date and by id agree.
@@ -34,7 +41,7 @@ class IntegrationLogSeeder extends Seeder
             [$direction, $system, $operation, $status, $code, $attempts, $duration, $correlation, $error] = $template[$i % count($template)];
 
             $rows[] = [
-                'id' => $total - $i,
+                'id' => self::ID_OFFSET + $total - $i,
                 'direction' => $direction,
                 'system' => $system,
                 'operation' => $operation,

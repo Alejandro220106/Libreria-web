@@ -28,7 +28,8 @@ class PerformanceSeeder extends Seeder
     // One insert per chunk instead of one per row.
     private const CHUNK = 1000;
 
-    // Store ids start far above the default seed (products 41-54, orders 1001-1003).
+    // Store ids sit between the default seed (orders 1001-1003) and the
+    // contract fixtures (products and log entries from 900001).
     private const PRODUCT_ID_OFFSET = 100000;
 
     private const ORDER_ID_OFFSET = 200000;

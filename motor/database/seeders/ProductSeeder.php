@@ -7,6 +7,10 @@ use Illuminate\Support\Facades\DB;
 
 class ProductSeeder extends Seeder
 {
+    // The fixtures share the table with products synced from the real store,
+    // so their store ids live far above any id WooCommerce hands out.
+    public const STORE_ID_OFFSET = 900000;
+
     public function run(): void
     {
         $now = now();
@@ -32,7 +36,7 @@ class ProductSeeder extends Seeder
         $products = [];
         foreach ($rows as $i => [$sku, $name, $type, $price, $stock, $category, $author]) {
             $products[] = [
-                'woo_id' => 40 + $i + 1,
+                'woo_id' => self::STORE_ID_OFFSET + $i + 1,
                 'sku' => $sku,
                 'name' => $name,
                 'type' => $type,

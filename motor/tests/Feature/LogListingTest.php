@@ -14,7 +14,7 @@ it('lists the log in the contract shape, newest first', function () {
     $this->getJson('/api/v1/bitacora')
         ->assertOk()
         ->assertJsonPath('meta', ['pagina' => 1, 'por_pagina' => 15, 'total' => 24, 'total_paginas' => 2])
-        ->assertJsonPath('datos.0.id', 24)
+        ->assertJsonPath('datos.0.id', IntegrationLogSeeder::ID_OFFSET + IntegrationLogSeeder::TOTAL)
         ->assertJsonPath('datos.0.direccion', 'entrante')
         ->assertJsonPath('datos.0.sistema', 'tienda')
         ->assertJsonPath('datos.0.estado', 'exito')
@@ -31,14 +31,16 @@ it('only exposes the contract fields', function () {
 it('orders by date and then id, descending', function () {
     $ids = collect($this->getJson('/api/v1/bitacora?por_pagina=100')->json('datos'))->pluck('id')->all();
 
-    expect($ids)->toBe(range(24, 1));
+    $offset = IntegrationLogSeeder::ID_OFFSET;
+
+    expect($ids)->toBe(range($offset + IntegrationLogSeeder::TOTAL, $offset + 1));
 });
 
 it('paginates', function () {
     $this->getJson('/api/v1/bitacora?pagina=2&por_pagina=10')
         ->assertOk()
         ->assertJsonCount(10, 'datos')
-        ->assertJsonPath('datos.0.id', 14);
+        ->assertJsonPath('datos.0.id', IntegrationLogSeeder::ID_OFFSET + 14);
 });
 
 it('filters by each field', function (string $query, callable $matches) {

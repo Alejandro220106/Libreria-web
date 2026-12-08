@@ -16,7 +16,7 @@ it('lists products in the contract shape', function () {
         ->assertJsonCount(14, 'datos')
         ->assertJsonPath('meta', ['pagina' => 1, 'por_pagina' => 15, 'total' => 14, 'total_paginas' => 1])
         ->assertJsonPath('datos.0.sku', 'CONTRATO-001')
-        ->assertJsonPath('datos.0.id_tienda', 41)
+        ->assertJsonPath('datos.0.id_tienda', ProductSeeder::STORE_ID_OFFSET + 1)
         ->assertJsonPath('datos.0.precio', 5200)
         ->assertJsonPath('datos.0.categorias', ['Cuento'])
         ->assertJsonPath('datos.0.campo_propio', ['nombre' => 'autor', 'valor' => 'Carmen Lyra'])
